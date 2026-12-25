@@ -22,6 +22,9 @@ BarWidget {
   readonly property string barTooltip: locationForTooltip !== ""
     ? strings.t("bar.tooltip").arg(locationForTooltip)
     : strings.t("bar.tooltipEmpty")
+  // BarIconButton already switches its square slot for vertical bars; follow
+  // the bar's thickness there and keep the usual icon slot horizontally.
+  readonly property real barSlotSize: root.vertical ? root.barSize : Style.bar.iconSlot
 
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
@@ -113,7 +116,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: "\u{F1827}"  // md-mosque
-    slotSize: Style.bar.iconSlot
+    slotSize: root.barSlotSize
     useActiveColor: false
     dimmed: root.unavailable
     tooltipText: root.barTooltip
