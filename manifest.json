@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.ali-farhad.omaprayerclock",
+  "name": "OmaPrayerClock",
+  "version": "1.0.0",
+  "author": "ali-farhad",
+  "license": "MIT",
+  "description": "Islamic prayer times in the Omarchy bar: next prayer with a live countdown, today's namaz tiles and a 30-day table for your city.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "OmaPrayerClock",
+    "description": "A mosque icon opens the prayer panel: Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha for your city, with the next prayer countdown and a 30-day table. Fetches timings from AlAdhan and geocodes city searches with Open-Meteo.",
+    "category": "Time",
+    "aliases": [
+      "prayer",
+      "prayer times",
+      "namaz",
+      "salah",
+      "salat",
+      "islamic prayer times"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "centerEnd",
+    "defaults": {
+      "city": "Rawalpindi",
+      "country": "Pakistan",
+      "admin1": "Punjab",
+      "latitude": 33.59733,
+      "longitude": 73.0479,
+      "timezone": "Asia/Karachi",
+      "method": "Shia Ithna-Ashari (Leva)",
+      "school": "Hanafi",
+      "timeFormat": "12-hour",
+      "showSunrise": true,
+      "refreshMinutes": 30
+    },
+    "schema": [
+      {
+        "key": "city",
+        "type": "string",
+        "label": "City",
+        "defaultValue": "Rawalpindi",
+        "description": "Display name of the saved city. Change it from the panel's location search."
+      },
+      {
+        "key": "country",
+        "type": "string",
+        "label": "Country",
+        "defaultValue": "Pakistan"
+      },
+      {
+        "key": "admin1",
+        "type": "string",
+        "label": "Region",
+        "defaultValue": "Punjab"
+      },
+      {
+        "key": "latitude",
+        "type": "string",
+        "label": "Latitude",
+        "defaultValue": "33.59733"
+      },
+      {
+        "key": "longitude",
+        "type": "string",
+        "label": "Longitude",
+        "defaultValue": "73.0479"
+      },
+      {
+        "key": "timezone",
+        "type": "string",
+        "label": "IANA timezone",
+        "defaultValue": "Asia/Karachi"
+      },
+      {
+        "key": "method",
+        "type": "enum",
+        "label": "Calculation method",
+        "options": [
+          "Shia Ithna-Ashari (Leva)",
+          "Karachi",
+          "ISNA",
+          "Muslim World League",
+          "Umm Al-Qura",
+          "Egyptian",
+          "Tehran",
+          "Gulf",
+          "Kuwait",
+          "Qatar",
+          "Singapore",
+          "UOIF (France)",
+          "Turkey (Diyanet)",
+          "Moonsighting Committee",
+          "Dubai",
+          "JAKIM (Malaysia)",
+          "Tunisia",
+          "Algeria",
+          "KEMENAG (Indonesia)",
+          "Morocco",
+          "Lisbon",
+          "Jordan"
+        ],
+        "defaultValue": "Shia Ithna-Ashari (Leva)",
+        "description": "Fajr and Isha calculation convention. Defaults to the method shown in the Google prayer-times card for Rawalpindi."
+      },
+      {
+        "key": "school",
+        "type": "enum",
+        "label": "Asr school",
+        "options": [
+          "Standard",
+          "Hanafi"
+        ],
+        "defaultValue": "Hanafi",
+        "description": "Hanafi uses the later Asr time; Standard uses the earlier one."
+      },
+      {
+        "key": "timeFormat",
+        "type": "enum",
+        "label": "Time format",
+        "options": [
+          "12-hour",
+          "24-hour"
+        ],
+        "defaultValue": "12-hour"
+      },
+      {
+        "key": "showSunrise",
+        "type": "boolean",
+        "label": "Show Sunrise",
+        "defaultValue": true,
+        "description": "Include the Sunrise tile and the Sunrise column in the 30-day table."
+      },
+      {
+        "key": "refreshMinutes",
+        "type": "integer",
+        "label": "Refresh after (minutes)",
+        "min": 5,
+        "max": 1440,
+        "step": 5,
+        "defaultValue": 30,
+        "description": "How long fetched timings are considered fresh when you reopen the panel. A new calendar day always refreshes."
+      }
+    ]
+  }
+}
